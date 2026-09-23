@@ -15,4 +15,4 @@ golden update
 
 It detects your install method and runs the right update path, so you don't have to remember whether it was `brew` or the installer.
 
-Installed [from source with cargo](./install.md)? Re-run the `cargo install --git …` command to update.
+Installed [from source with cargo](./install.md)? Re-run the `cargo install --git ...` command to update.

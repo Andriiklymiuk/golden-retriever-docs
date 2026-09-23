@@ -26,4 +26,4 @@ golden history off       # stop recording
 golden history clear     # wipe it
 ```
 
-History pairs with the [VS Code extension](../extension.md)'s local request history — both work off the same workspace.
+History pairs with the [VS Code extension](../extension.md)'s local request history; both work off the same workspace.

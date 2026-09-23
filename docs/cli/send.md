@@ -5,7 +5,7 @@ title: send
 
 # `golden send`
 
-Fire a single request and print the response — no test scripts, no run report.
+Fire a single request and print the response. No test scripts, no run report.
 
 ```bash
 golden send <COLL> <REQ> [OPTIONS]
@@ -24,4 +24,4 @@ golden send "My API" "Login" --env .env.local
 | `--insecure` | Skip TLS verification. |
 | `--collections PATH` | Add a discovery path (repeatable). |
 
-Variables substitute as usual (`{{baseUrl}}`, `{{token}}`, dynamic `{{$timestamp}}`, …). To get a copy-pasteable curl instead of firing the request, use [`curl`](./curl.md).
+Variables substitute as usual (`{{baseUrl}}`, `{{token}}`, dynamic `{{$timestamp}}`, ...). To get a copy-pasteable curl instead of firing the request, use [`curl`](./curl.md).

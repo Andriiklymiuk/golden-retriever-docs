@@ -5,10 +5,10 @@ title: run
 
 # `golden run`
 
-Run collections — fire the requests, execute the `pm.*` test scripts, and exit with a CI/agent-friendly code.
+Run collections: fire the requests, execute the `pm.*` test scripts, and exit with a CI/agent-friendly code.
 
 ```bash
-golden run [PATHS…] [OPTIONS]
+golden run [PATHS...] [OPTIONS]
 ```
 
 `PATHS` are collection files or directories. With no path, discovery falls back to `collections/` (and `.golden/`, `.retriever/`).
@@ -29,7 +29,7 @@ golden run                                              # discover collections/
 | `--reporter [pretty\|junit\|json\|tap]` | Output format (repeatable). |
 | `--output FILE` | Write reporter output to a file (written even on failure). |
 | `--filter GLOB` | Only matching requests/folders, e.g. `'Auth/*'`. |
-| `--data FILE` | Data-driven runs — one iteration per JSON/CSV row. |
+| `--data FILE` | Data-driven runs, one iteration per JSON/CSV row. |
 | `--timeout MS` | Per-request timeout. |
 | `--insecure` | Skip TLS verification. |
 | `--collections PATH` | Add a discovery path (repeatable). |

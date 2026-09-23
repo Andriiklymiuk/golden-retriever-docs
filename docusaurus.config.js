@@ -7,8 +7,8 @@ const darkCodeTheme = themes.dracula;
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'Golden Retriever docs 🦮',
-  tagline: 'REST & GraphQL collections — in your editor, your terminal, CI, and AI agents.',
+  title: 'Golden Retriever docs',
+  tagline: 'REST & GraphQL collections in your editor, your terminal, CI, and AI agents.',
   favicon: 'img/favicon.png',
 
   // Set the production url of your site here

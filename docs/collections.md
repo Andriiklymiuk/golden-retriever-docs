@@ -10,7 +10,7 @@ Everything Golden Retriever runs is a **Postman v2.1 collection** stored in your
 ## Collections
 
 - Collections are Postman v2.1 JSON under `collections/` (also discovered in `.golden/` and `.retriever/`).
-- They live in **git, next to your code** — version-controlled, reviewable, shareable.
+- They live in **git, next to your code**: version-controlled, reviewable, shareable.
 - `<COLL>` in any CLI command is a collection's `info.name` **or** a file path.
 
 Discovery can be overridden on any command:
@@ -42,7 +42,7 @@ token=eyJhbGci...
 
 ### Postman dynamic variables
 
-The usual dynamic vars are supported too — no definition needed:
+The usual dynamic vars are supported too, with no definition needed:
 
 `{{$guid}}` · `{{$timestamp}}` · `{{$randomEmail}}` · `{{$randomInt}}` · and friends.
 

@@ -13,13 +13,13 @@ https://marketplace.visualstudio.com/items?itemName=andriiklymiuk.golden-retriev
 
 ## Features
 
-🔄 **Git-Synced Collections**
+**Git-Synced Collections**
 
 - Store API collections directly in your repository under the `/collections` folder
 - Version control your API collections alongside your code
 - Share collections with your team through Git
 
-🚀 **Request Management**
+**Request Management**
 
 - Create, edit, and organize API requests
 - Support for REST and GraphQL APIs
@@ -28,7 +28,7 @@ https://marketplace.visualstudio.com/items?itemName=andriiklymiuk.golden-retriev
 - Environment variable support through `.env` files
 - Local request history for easier request management
 
-✨ **Rich Request Features**
+**Rich Request Features**
 
 - Query parameter builder
 - Header management with bulk edit support
@@ -37,14 +37,14 @@ https://marketplace.visualstudio.com/items?itemName=andriiklymiuk.golden-retriev
 - Test script support
 - cURL command generation
 
-🧪 **Testing & Validation**
+**Testing & Validation**
 
 - Write and run tests for your API requests
 - Modify request data (URL, headers, body, etc.) before sending in test pre request
 - Run individual collections or all collections at once
 - View detailed test results and response data
 
-🏃 **Collection Runner**
+**Collection Runner**
 
 - Real-time progress in output channel
 - Iteration support
@@ -62,7 +62,7 @@ https://marketplace.visualstudio.com/items?itemName=andriiklymiuk.golden-retriev
 
 ## Command-line companion: the `golden` CLI
 
-The same git-synced `collections/` files run from the terminal with [**golden**](https://github.com/Andriiklymiuk/golden-cli) — a single static binary for CI, a TUI, or AI agents. Same files, no export, no second source of truth.
+The same git-synced `collections/` files run from the terminal with [**golden**](https://github.com/Andriiklymiuk/golden-cli), a single static binary for CI, a TUI, or AI agents. Same files, no export, no second source of truth.
 
 ```bash
 # Homebrew (macOS + Linux)
@@ -203,16 +203,16 @@ The `.tmp` folder will appear in your collections sidebar locally, but won't be 
 Collections are stored as JSON files in your `collections` folder:
 
 ```
-📁 your-project
- ┣ 📁 collections
- ┃ ┣ 📄 users-api.json
- ┃ ┣ 📄 products-api.json
- ┃ ┣ 📄 rest-api.json
- ┃ ┣ 📄 graphql-api.json
- ┃ ┗ 📁 .tmp
- ┃   ┣ 📄 local-test.json
- ┃   ┗ 📄 dev-experiments.json
- ┗ 📄 .env
+your-project/
+ ┣ collections/
+ ┃ ┣ users-api.json
+ ┃ ┣ products-api.json
+ ┃ ┣ rest-api.json
+ ┃ ┣ graphql-api.json
+ ┃ ┗ .tmp/
+ ┃   ┣ local-test.json
+ ┃   ┗ dev-experiments.json
+ ┗ .env
 ```
 
 ## Using the Collection Runner
@@ -249,7 +249,7 @@ A: Environment variables are stored in your local `.env` file, which should be a
 A: Yes! Run an entire collection or group using the Collection Runner.
 
 **Q: Does it support request chaining or response variables?**  
-A: Yes! When running collection tests, use `pm.environment`. For example, set a variable with `pm.environment.set('userId', 'some_random_user_id')` in one test, then access it with `pm.environment.get('userId')` in another. Great for testing CRUD flows—just ensure requests are ordered correctly in the collection.
+A: Yes! When running collection tests, use `pm.environment`. For example, set a variable with `pm.environment.set('userId', 'some_random_user_id')` in one test, then access it with `pm.environment.get('userId')` in another. Great for testing CRUD flows. Just make sure requests are ordered correctly in the collection.
 
 **Q: How do I change the collections folder location?**  
 A: You can configure the collections path in VSCode settings:
@@ -278,7 +278,7 @@ Great thanks to postman team introducing newman, it is used for tests compatibil
 ## Documentation site
 
 This repo also hosts the **Golden Retriever documentation site** (Docusaurus), published to GitHub Pages at
-**https://andriiklymiuk.github.io/golden-retriever-docs/** — covering the VS Code extension, the [`golden` CLI](https://github.com/Andriiklymiuk/golden-cli), and the Claude Code plugin.
+**https://andriiklymiuk.github.io/golden-retriever-docs/** covers the VS Code extension, the [`golden` CLI](https://github.com/Andriiklymiuk/golden-cli), and the Claude Code plugin.
 
 ```bash
 bun install     # install deps

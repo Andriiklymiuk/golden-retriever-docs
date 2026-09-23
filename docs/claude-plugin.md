@@ -18,7 +18,7 @@ The plugin shells out to the `golden` binary, so [install the CLI](./cli/install
 
 ## Skills
 
-| Skill · command | Ask Claude… |
+| Skill · command | Ask Claude... |
 | --- | --- |
 | `create` · `/golden-create` | *"scaffold collections for this stack"* · *"a status check per service"* |
 | `run` · `/golden-run` | *"run the collections with JUnit output for CI"* |
@@ -28,10 +28,10 @@ The plugin shells out to the `golden` binary, so [install the CLI](./cli/install
 
 ## Why it works for agents
 
-- **Non-interactive** — every command runs headless.
-- **`--reporter json`** — machine-readable output (see the shape below).
-- **Branchable exit codes** — `0` passed · `1` assertion failed · `2` network/exec error or bad path/name · `>2` crash. A typo'd name is `2` (a hard failure), not a silent pass.
-- **`--output` is always written** — even when the run fails.
+- **Non-interactive**: every command runs headless.
+- **`--reporter json`**: machine-readable output (see the shape below).
+- **Branchable exit codes**: `0` passed · `1` assertion failed · `2` network/exec error or bad path/name · `>2` crash. A typo'd name is `2` (a hard failure), not a silent pass.
+- **`--output` is always written**, even when the run fails.
 
 ### The JSON an agent parses
 

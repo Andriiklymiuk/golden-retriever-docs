@@ -5,7 +5,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
-/* Infima variables — Golden Retriever honey/amber palette. */
+/* Infima variables: Golden Retriever honey/amber palette. */
 :root {
   --ifm-color-primary: #cc8b1f;
   --ifm-color-primary-dark: #b87a18;
@@ -29,7 +29,7 @@
   --golden-terminal-fg: #f4ecdc;
   --golden-terminal-comment: color-mix(in oklab, var(--golden-terminal-fg) 55%, transparent);
 
-  /* Hero surface tokens — light mode defaults */
+  /* Hero surface tokens, light mode defaults */
   --golden-hero-bg: #fff8ec;
   --golden-hero-fg: #2b2114;
   --golden-hero-fg-soft: color-mix(in oklab, var(--golden-hero-fg) 72%, transparent);
@@ -71,7 +71,7 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
-/* Tab pills — used on hero install picker. Scoped so docs tabs aren't affected. */
+/* Tab pills, used on hero install picker. Scoped so docs tabs aren't affected. */
 .installTabsRoot .tabs {
   border-bottom: none;
   gap: 0.4rem;

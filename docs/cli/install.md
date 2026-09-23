@@ -33,9 +33,9 @@ golden run --help
 
 Prebuilt binaries (via cargo-dist):
 
-- macOS — arm64 + x64
-- Linux — arm64 + x64 (musl, static; rustls, no OpenSSL)
-- Windows — x64
+- macOS: arm64 + x64
+- Linux: arm64 + x64 (musl, static; rustls, no OpenSSL)
+- Windows: x64
 
 ## Keep it current
 

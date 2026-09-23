@@ -5,7 +5,7 @@ title: import
 
 # `golden import`
 
-Scaffold a collection from something you already have — a spec, a Postman export, a curl command, or a folder.
+Scaffold a collection from something you already have: a spec, a Postman export, a curl command, or a folder.
 
 ```bash
 golden import <SOURCE> [OPTIONS]
@@ -30,4 +30,4 @@ golden import ./specs --from folder
 | `--from <kind>` | Source kind: `postman` / `openapi` / `swagger` / `curl` / `folder`. |
 | `--name <NAME>` | Name for the resulting collection. |
 
-The imported collection lands under `collections/` in Postman v2.1 format — immediately runnable with [`run`](./run.md) and editable in the [VS Code extension](../extension.md).
+The imported collection lands under `collections/` in Postman v2.1 format, immediately runnable with [`run`](./run.md) and editable in the [VS Code extension](../extension.md).

@@ -32,35 +32,35 @@ function HomepageHeader() {
           <img src={logoUrl} alt="Golden Retriever logo" />
         </div>
         <h1 className={clsx(styles.heroTitle, styles.heroFadeIn)}>
-          {siteConfig.title.replace(' 🦮', '')} <span className={styles.heroAccent}>🦮</span>
+          {siteConfig.title}
         </h1>
         <p className={clsx(styles.heroTagline, styles.heroFadeInDelay)}>{siteConfig.tagline}</p>
 
         <div className={clsx(styles.installShell, styles.heroFadeInDelay, 'installTabsRoot')}>
           <Tabs groupId="install">
             <TabItem value="brew" label="Homebrew" default>
-              <TerminalBlock label="zsh — macOS / Linux" language="bash">
+              <TerminalBlock label="zsh - macOS / Linux" language="bash">
                 {'brew install andriiklymiuk/homebrew-tools/golden'}
               </TerminalBlock>
             </TabItem>
             <TabItem value="script" label="Install script">
-              <TerminalBlock label="zsh — no Homebrew needed" language="bash">
+              <TerminalBlock label="zsh - no Homebrew needed" language="bash">
                 {"curl --proto '=https' --tlsv1.2 -LsSf \\\n  https://github.com/Andriiklymiuk/golden-cli/releases/latest/download/golden-cli-installer.sh | sh"}
               </TerminalBlock>
             </TabItem>
             <TabItem value="powershell" label="PowerShell">
-              <TerminalBlock label="pwsh — Windows" language="powershell">
+              <TerminalBlock label="pwsh - Windows" language="powershell">
                 {'irm https://github.com/Andriiklymiuk/golden-cli/releases/latest/download/golden-cli-installer.ps1 | iex'}
               </TerminalBlock>
             </TabItem>
             <TabItem value="cargo" label="Cargo">
-              <TerminalBlock label="from source — Rust 1.82+" language="bash">
+              <TerminalBlock label="from source - Rust 1.82+" language="bash">
                 {'cargo install --git https://github.com/Andriiklymiuk/golden-cli golden-cli'}
               </TerminalBlock>
             </TabItem>
             <TabItem value="claude" label="Claude Code">
-              <TerminalBlock label="Claude Code — install the plugin" language="text">
-                {'/plugin marketplace add Andriiklymiuk/golden-cli\n/plugin install golden@golden\n\n# also install the golden CLI (see the other tabs) — the plugin shells out to it'}
+              <TerminalBlock label="Claude Code - install the plugin" language="text">
+                {'/plugin marketplace add Andriiklymiuk/golden-cli\n/plugin install golden@golden\n\n# also install the golden CLI (see the other tabs); the plugin shells out to it'}
               </TerminalBlock>
             </TabItem>
           </Tabs>
@@ -90,8 +90,8 @@ function HomepageHeader() {
 export default function Home(): JSX.Element {
   return (
     <Layout
-      title="Golden Retriever — REST & GraphQL collections in your editor, terminal, CI & AI agents"
-      description="Run Postman v2.1 collections from your editor, the terminal, CI, or an AI agent — git-synced, one source of truth.">
+      title="Golden Retriever: REST & GraphQL collections in your editor, terminal, CI & AI agents"
+      description="Run Postman v2.1 collections from your editor, the terminal, CI, or an AI agent. Git-synced, one source of truth.">
       <HomepageHeader />
       <main>
         <HomepageFeatures />

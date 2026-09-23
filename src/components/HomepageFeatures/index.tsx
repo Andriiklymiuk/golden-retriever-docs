@@ -9,7 +9,7 @@ type FeatureItem = {
 
 const FeatureList: FeatureItem[] = [
   {
-    title: '🔄 Git-synced collections',
+    title: 'Git-synced collections',
     description: (
       <>
         Collections are Postman v2.1 JSON under <code>collections/</code>, versioned in your repo
@@ -18,7 +18,7 @@ const FeatureList: FeatureItem[] = [
     ),
   },
   {
-    title: '🖥️ Editor, terminal & CI',
+    title: 'Editor, terminal & CI',
     description: (
       <>
         The same files run in the VS Code extension, the <code>golden</code> CLI, and your pipeline.
@@ -27,7 +27,7 @@ const FeatureList: FeatureItem[] = [
     ),
   },
   {
-    title: '🤖 AI-agent ready',
+    title: 'AI-agent ready',
     description: (
       <>
         Non-interactive, speaks <code>--reporter json</code>, branchable exit codes, and ships a
@@ -36,16 +36,16 @@ const FeatureList: FeatureItem[] = [
     ),
   },
   {
-    title: '🧪 Real tests',
+    title: 'Real tests',
     description: (
       <>
-        A <code>pm.*</code> / chai sandbox — assertions, env chaining, data-driven runs,
-        <code>setNextRequest</code> — diffed against newman for conformance.
+        A <code>pm.*</code> / chai sandbox with assertions, env chaining, data-driven runs,
+        <code>setNextRequest</code>, diffed against newman for conformance.
       </>
     ),
   },
   {
-    title: '🌐 REST & GraphQL',
+    title: 'REST & GraphQL',
     description: (
       <>
         Query params, header bulk-edit, REST and GraphQL body editors, <code>curl</code> generation,
@@ -54,7 +54,7 @@ const FeatureList: FeatureItem[] = [
     ),
   },
   {
-    title: '📦 One static binary',
+    title: 'One static binary',
     description: (
       <>
         Static musl Linux (rustls, no OpenSSL), native macOS (Intel + Apple Silicon) and Windows.

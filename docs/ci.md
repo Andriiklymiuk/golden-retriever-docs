@@ -16,7 +16,7 @@ title: Using it in CI
 | `2` | Network/exec error, or a bad path/collection/request name. |
 | `>2` | Crash. |
 
-A typo'd collection or request name is `2` — it **fails the build**, it does not silently pass.
+A typo'd collection or request name is `2`: it **fails the build** instead of silently passing.
 
 :::warning
 A `--filter` that matches nothing runs 0 requests and still exits `0`. If "something must run", assert on `.totals.requests` from the JSON reporter.

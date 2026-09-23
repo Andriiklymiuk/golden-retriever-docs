@@ -5,7 +5,7 @@ title: init
 
 # `golden init`
 
-Create a `collections/` folder and seed it with a sample collection — your starting point.
+Create a `collections/` folder and seed it with a sample collection. It's your starting point.
 
 ```bash
 golden init

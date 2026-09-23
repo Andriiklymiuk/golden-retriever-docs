@@ -8,7 +8,7 @@ title: list
 List the collections and requests that discovery finds, without running anything.
 
 ```bash
-golden list [PATHS…] [OPTIONS]
+golden list [PATHS...] [OPTIONS]
 ```
 
 ```bash
