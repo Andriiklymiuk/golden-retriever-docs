@@ -36,6 +36,10 @@ The extension reads and writes the **same `collections/` files** as the [`golden
 
 **Collection runner**
 - Real-time progress in the output channel, iteration support, test reporting, and stats across iterations.
+- A failed request shows why: the failed test, the response it got and a hint. **Rerun failed** runs only those again.
+- **Run All** runs several collections side by side (the Parallel box, or `goldenRetriever.runAllParallel`).
+- **Snapshots** compares each response with the saved one; **Accept changes** saves the new responses (`goldenRetriever.runWithSnapshots`).
+- **Run on save** runs the open runner again when you save a collection, a data file or a `.env` (`goldenRetriever.runOnSave`).
 
 ## Getting started
 

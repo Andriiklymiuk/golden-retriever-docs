@@ -19,7 +19,7 @@ title: Using it in CI
 A typo'd collection or request name is `2`: it **fails the build** instead of silently passing.
 
 :::warning
-A `--filter` that matches nothing runs 0 requests and still exits `0`. If "something must run", assert on `.totals.requests` from the JSON reporter.
+A `--filter` that matches nothing runs 0 requests and still exits `0`. golden warns on stderr. If "something must run", assert on `.totals.requests` from the JSON reporter.
 :::
 
 ## Reporters
@@ -65,6 +65,27 @@ Static musl Linux binaries mean there's nothing to install at runtime beyond the
 | `--bail` | Stop on the first failure. |
 | `--timeout MS` | Per-request timeout. |
 | `--insecure` | Skip TLS verification. |
+| `--parallel N` | Run N collection files at the same time; the report stays in file order. |
+| `--changed=REF` | On a pull request, run only the requests it changed. Fetch the ref first. |
+| `--snapshot` | Compare every response with its saved snapshot. In CI a snapshot is never written; a missing one fails. |
 | `--collections PATH` | Add a discovery path (repeatable). |
 
 See [CLI → run](./cli/run.md) for the full list.
+
+## A faster pull request job
+
+```yaml
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run what this pull request changed
+        run: golden run collections/ --changed=origin/${{ github.base_ref }} --parallel 4 --reporter junit --output results.xml
+```
+
+## A latency gate
+
+[`golden load`](./cli/load.md) against a service the job started itself:
+
+```bash
+golden load collections/ --users 10 --duration 1m --max-p95 300 --max-error-rate 1
+```

@@ -21,7 +21,8 @@ The plugin shells out to the `golden` binary, so [install the CLI](./cli/install
 | Skill · command | Ask Claude... |
 | --- | --- |
 | `create` · `/golden-create` | *"scaffold collections for this stack"* · *"a status check per service"* |
-| `run` · `/golden-run` | *"run the collections with JUnit output for CI"* |
+| `run` · `/golden-run` | *"run the collections with JUnit output for CI"* · *"rerun what failed"* |
+| `load` · `/golden-load` | *"20 users for a minute: what is the p95?"* |
 | `test` · `/golden-test` | *"assert login returns 200 and save the token"* · *"why is this test failing?"* |
 | `send` · `/golden-send` | *"give me a masked curl for the create-user request"* |
 | `import` · `/golden-import` | *"import this OpenAPI spec as Billing API"* |
@@ -40,6 +41,7 @@ The plugin shells out to the `golden` binary, so [install the CLI](./cli/install
   "collections": [
     {
       "name": "Fake APIs Collection",
+      "file": "collections/sample-collection.json",
       "iterations": [
         {
           "index": 1,
@@ -53,7 +55,13 @@ The plugin shells out to the `golden` binary, so [install the CLI](./cli/install
               "assertions": [
                 { "name": "Status code is 200", "passed": true, "error": null }
               ],
-              "error": null
+              "error": null,
+              "passed": true,
+              "id": "Films/Get API Root",
+              "path": ["Films"],
+              "line": 12
+              // on a failed request only: "failure": { "hint", "request", "response" }
+              // with --snapshot: "snapshot": "matched|written|updated|mismatch|missing"
             }
           ]
         }
@@ -71,8 +79,18 @@ The plugin shells out to the `golden` binary, so [install the CLI](./cli/install
 ```
 
 Read `.totals.failed_assertions` (or branch on the exit code); drill into
-`.collections[].iterations[].requests[].assertions[].error` for the exact failure.
+`.collections[].iterations[].requests[].assertions[].error` for the exact failure. A failed request also has `failure`: what golden sent, what the server answered (secrets masked) and a hint. After a fix, `golden run --failed` reruns only those requests. `golden list --json` and `golden doctor --json` answer without a run.
+
+## MCP server
+
+For a client with no shell, `golden mcp` serves six tools over stdio: `list_collections`, `run_collections`, `send_request`, `request_curl`, `check_setup` and `load_test`. It is off until a client config names it:
+
+```json
+{ "mcpServers": { "golden": { "command": "golden", "args": ["mcp", "--read-only"] } } }
+```
+
+`run_collections` takes `failed_only`, `changed_since`, `snapshots`, `snapshot_ignore` and `parallel`. `--read-only` keeps every tool to GET, HEAD and OPTIONS. `load_test` only loads a host on this machine or a private network.
 
 :::tip Gotcha
-A `--filter` that matches nothing runs **0** requests and still exits `0`. Check `.totals.requests` if you want to be sure something actually ran.
+A `--filter` that matches nothing runs **0** requests and still exits `0`. golden warns on stderr; check `.totals.requests` if you want to be sure something actually ran.
 :::
