@@ -31,7 +31,18 @@ golden run collections/ --reporter junit --output results.xml     # JUnit XML fo
 golden run collections/ --reporter json  --output run.json        # machine-readable
 golden run collections/ --reporter tap                            # TAP to stdout
 golden run collections/ --reporter pretty                         # default, human-readable
+golden run collections/ --reporter markdown --output summary.md   # totals and each failure with its response
+golden run collections/ --reporter annotations                    # one ::error file=…,line=…:: line per failed test
 ```
+
+`pretty` and `annotations` are for the screen and the job log. When `--output` is set together with another format, they stay on stdout and the file gets the other one:
+
+```yaml
+      - name: Run collections
+        run: golden run collections/ --reporter annotations --reporter markdown --output "$GITHUB_STEP_SUMMARY"
+```
+
+The job page then shows the report, and each failed test is marked on its line of the collection file in the pull request.
 
 ## GitHub Actions
 

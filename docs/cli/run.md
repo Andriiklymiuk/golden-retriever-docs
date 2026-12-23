@@ -26,12 +26,14 @@ golden run                                              # discover collections/
 | `--env NAME\|PATH` | Select an environment (`.env` file). |
 | `--iterations N` | Number of iterations. |
 | `--bail` | Stop on the first failure. |
-| `--reporter [pretty\|junit\|json\|tap]` | Output format (repeatable). |
+| `--reporter [pretty\|junit\|json\|tap\|json-stream\|markdown\|annotations]` | Output format (repeatable). With `--output`, `pretty` and `annotations` stay on stdout and the file gets the other format. |
 | `--output FILE` | Write reporter output to a file (written even on failure). |
 | `--filter GLOB` | Only matching requests/folders. A glob with a `/` matches the folder path too: `'Auth/*'`. |
 | `--method METHOD` | Only requests with this HTTP method (repeatable). |
 | `--data FILE` | Data-driven runs, one iteration per JSON/CSV row. |
 | `--timeout MS` | Per-request timeout. |
+| `--connect-timeout MS` | Give up on a host that does not accept the connection. Default 10000. |
+| `--retry N` | Send a request again, up to N times, when the server gave no answer. An answered request is never repeated. |
 | `--insecure` | Skip TLS verification. |
 | `--no-cookies` | Do not carry cookies from one request to the next. |
 | `--parallel N` | Run N collection files at the same time. The report stays in file order. |
