@@ -40,6 +40,10 @@ The extension reads and writes the **same `collections/` files** as the [`golden
 - **Run All** runs several collections side by side (the Parallel box, or `goldenRetriever.runAllParallel`).
 - **Snapshots** compares each response with the saved one; **Accept changes** saves the new responses (`goldenRetriever.runWithSnapshots`).
 - **Run on save** runs the open runner again when you save a collection, a data file or a `.env` (`goldenRetriever.runOnSave`).
+- **Run changed** runs only the requests you edited since the last commit.
+
+**In the JSON file**
+- Open a collection file as JSON: a **Run collection** link sits on the first line and an **Open request** link above every request (`goldenRetriever.codeLens`).
 
 ## Getting started
 
