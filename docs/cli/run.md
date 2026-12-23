@@ -26,7 +26,7 @@ golden run                                              # discover collections/
 | `--env NAME\|PATH` | Select an environment (`.env` file). |
 | `--iterations N` | Number of iterations. |
 | `--bail` | Stop on the first failure. |
-| `--reporter [pretty\|junit\|json\|tap\|json-stream\|markdown\|annotations]` | Output format (repeatable). With `--output`, `pretty` and `annotations` stay on stdout and the file gets the other format. |
+| `--reporter [pretty\|junit\|json\|tap\|json-stream\|markdown\|html\|annotations]` | Output format (repeatable). With `--output`, `pretty` and `annotations` stay on stdout and the file gets the other format. |
 | `--output FILE` | Write reporter output to a file (written even on failure). |
 | `--filter GLOB` | Only matching requests/folders. A glob with a `/` matches the folder path too: `'Auth/*'`. |
 | `--method METHOD` | Only requests with this HTTP method (repeatable). |

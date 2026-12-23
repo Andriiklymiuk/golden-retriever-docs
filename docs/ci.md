@@ -32,6 +32,7 @@ golden run collections/ --reporter json  --output run.json        # machine-read
 golden run collections/ --reporter tap                            # TAP to stdout
 golden run collections/ --reporter pretty                         # default, human-readable
 golden run collections/ --reporter markdown --output summary.md   # totals and each failure with its response
+golden run collections/ --reporter html --output report.html      # one self-contained file to keep as an artifact
 golden run collections/ --reporter annotations                    # one ::error file=…,line=…:: line per failed test
 ```
 
